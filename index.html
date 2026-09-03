@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIP Retention & Refund Process</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dark-green:#1B4332;
+    --mid-green:#2D6A4F;
+    --pale-green:#E8F3ED;
+    --orange:#E8722C;
+    --pale-orange:#FCEBDD;
+    --red:#B23A2E;
+    --pale-red:#FBEAE8;
+    --amber:#B8860B;
+    --pale-amber:#FBF3DE;
+    --teal:#1D6A73;
+    --pale-teal:#E3F1F2;
+    --cream:#FAF8F4;
+    --ink:#20241F;
+    --ink-soft:#565F58;
+    --line:#DDE3DC;
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.55;
+  }
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 40px 120px;
+  }
+  header.masthead{
+    padding:56px 40px 40px;
+    max-width:1180px;
+    margin:0 auto;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-size:13px;
+    color:var(--mid-green);
+    font-weight:600;
+    letter-spacing:.02em;
+  }
+  h1.title{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:44px;
+    line-height:1.1;
+    color:var(--dark-green);
+    margin:10px 0 14px;
+    max-width:14ch;
+  }
+  .subtitle{
+    font-size:17px;
+    color:var(--ink-soft);
+    max-width:60ch;
+    margin:0 0 26px;
+  }
+
+  .layout{
+    display:grid;
+    grid-template-columns:220px 1fr;
+    gap:56px;
+    margin-top:44px;
+  }
+  nav.toc{
+    position:sticky;
+    top:28px;
+    align-self:start;
+    font-size:14px;
+  }
+  nav.toc a{
+    display:block;
+    padding:7px 0;
+    color:var(--ink-soft);
+    text-decoration:none;
+    border-left:2px solid var(--line);
+    padding-left:14px;
+    transition:color .15s, border-color .15s;
+  }
+  nav.toc a:hover{color:var(--dark-green);border-color:var(--mid-green);}
+
+  main section{
+    margin-bottom:56px;
+    scroll-margin-top:24px;
+  }
+  h2.sec-title{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:26px;
+    color:var(--dark-green);
+    margin:0 0 6px;
+  }
+  .sec-num{
+    color:var(--orange);
+    font-weight:600;
+    margin-right:8px;
+  }
+  p.goal{
+    background:var(--pale-green);
+    border-left:3px solid var(--mid-green);
+    padding:14px 18px;
+    border-radius:2px;
+    font-size:15px;
+    margin:16px 0 22px;
+  }
+  p.goal strong{color:var(--dark-green);}
+
+  /* zone table */
+  table.zone{
+    width:100%;
+    border-collapse:collapse;
+    margin:18px 0;
+    font-size:15px;
+  }
+  table.zone th{
+    text-align:left;
+    font-size:13px;
+    text-transform:none;
+    color:var(--ink-soft);
+    font-weight:600;
+    padding:10px 14px;
+    border-bottom:2px solid var(--ink);
+  }
+  table.zone td{
+    padding:14px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  .tag{
+    display:inline-block;
+    font-size:13px;
+    font-weight:600;
+    padding:3px 10px;
+    border-radius:20px;
+  }
+  .tag.critical{background:var(--pale-orange);color:var(--orange);}
+  .tag.safe{background:var(--pale-green);color:var(--mid-green);}
+  .tag.high-risk{background:var(--pale-red);color:var(--red);}
+  .tag.escalation{background:var(--pale-amber);color:var(--amber);}
+  .tag.lenient{background:var(--pale-teal);color:var(--teal);}
+
+  .example-box{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:16px 18px;
+    font-size:14.5px;
+    margin:14px 0;
+  }
+  .example-box .ex-label{
+    font-weight:600;
+    color:var(--dark-green);
+    display:block;
+    margin-bottom:6px;
+  }
+  .zone-split{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+  .zone-split span{
+    font-size:13px;
+    padding:3px 10px;
+    border-radius:20px;
+    font-weight:500;
+  }
+  .zone-split .s{background:var(--pale-green);color:var(--mid-green);}
+  .zone-split .c{background:var(--pale-orange);color:var(--orange);}
+
+  /* accordion categories */
+  .accordion{
+    border:1px solid var(--line);
+    border-radius:8px;
+    overflow:hidden;
+    background:var(--white);
+    margin-bottom:14px;
+  }
+  .accordion summary{
+    cursor:pointer;
+    list-style:none;
+    padding:18px 22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-weight:600;
+    font-size:16px;
+    color:var(--dark-green);
+  }
+  .accordion summary::-webkit-details-marker{display:none;}
+  .accordion summary .chev{
+    transition:transform .18s ease;
+    color:var(--ink-soft);
+    font-size:14px;
+  }
+  .accordion[open] summary .chev{transform:rotate(90deg);}
+  .accordion summary .label-wrap{display:flex;align-items:center;gap:10px;}
+  .accordion .badge{
+    font-size:12px;
+    font-weight:600;
+    padding:2px 9px;
+    border-radius:20px;
+    color:var(--white);
+  }
+  .accordion .acc-body{
+    padding:0 22px 22px;
+    border-top:1px solid var(--line);
+  }
+  .acc-body .desc{
+    color:var(--ink-soft);
+    font-size:14.5px;
+    margin:16px 0;
+  }
+  .flow-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    margin:16px 0;
+  }
+  @media(max-width:720px){.flow-grid{grid-template-columns:1fr;}}
+  .flow-card{
+    border-radius:6px;
+    padding:14px 16px;
+  }
+  .flow-card.critical-card{background:var(--pale-orange);}
+  .flow-card.safe-card{background:var(--pale-green);}
+  .flow-card h4{
+    margin:0 0 8px;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:.03em;
+    color:var(--ink);
+  }
+  .flow-card ol,.flow-card ul{margin:0;padding-left:18px;font-size:14.5px;}
+  .flow-card li{margin-bottom:6px;}
+  .why-box{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    background:var(--cream);
+    border:1px dashed var(--line);
+    border-radius:6px;
+    padding:10px 14px;
+    margin-top:10px;
+  }
+  .why-box strong{color:var(--ink);}
+
+  .path-label{
+    font-weight:600;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:.02em;
+    color:var(--ink);
+    margin:14px 0 6px;
+  }
+  .path-label:first-of-type{margin-top:0;}
+  ol.step-list{
+    margin:0 0 4px;
+    padding-left:20px;
+    font-size:14.5px;
+  }
+  ol.step-list li{
+    margin-bottom:6px;
+    padding-left:2px;
+  }
+  ol.step-list li::marker{
+    font-weight:600;
+    color:var(--ink-soft);
+  }
+
+  .glossary{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin:18px 0;
+  }
+  @media(max-width:720px){.glossary{grid-template-columns:1fr;}}
+  .gloss-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:16px 18px;
+  }
+  .gloss-card h4{
+    margin:0 0 6px;
+    font-size:15px;
+    color:var(--dark-green);
+  }
+  .gloss-card p{margin:0;font-size:14px;color:var(--ink-soft);}
+
+  .gloss-card.high-risk{background:var(--pale-red);border-color:#F0C9C4;}
+  .gloss-card.high-risk h4{color:var(--red);}
+  .gloss-card.high-risk p{color:#7A2E25;}
+
+  .gloss-card.escalation{background:var(--pale-orange);border-color:#F5CFA9;}
+  .gloss-card.escalation h4{color:var(--orange);}
+  .gloss-card.escalation p{color:#8A4A1E;}
+
+  .gloss-card.ca-customer{background:#FBF6D9;border-color:#EDE1A0;}
+  .gloss-card.ca-customer h4{color:#8A7100;}
+  .gloss-card.ca-customer p{color:#6B5900;}
+
+  .gloss-card.gift-giver{background:#E4EEFB;border-color:#BFD6F2;}
+  .gloss-card.gift-giver h4{color:#1E5AA8;}
+  .gloss-card.gift-giver p{color:#2E4C70;}
+
+  .gloss-card.rna{background:#EDEDED;border-color:#D4D4D4;}
+  .gloss-card.rna h4{color:#4A4A4A;}
+  .gloss-card.rna p{color:#5C5C5C;}
+
+  table.ref{
+    width:100%;
+    border-collapse:collapse;
+    font-size:14.5px;
+    margin:18px 0;
+  }
+  table.ref th{
+    text-align:left;
+    padding:12px 14px;
+    background:var(--dark-green);
+    color:var(--white);
+    font-weight:600;
+    font-size:13px;
+  }
+  table.ref th:first-child{border-radius:8px 0 0 0;}
+  table.ref th:last-child{border-radius:0 8px 0 0;}
+  table.ref td{
+    padding:13px 14px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  table.ref tr:nth-child(even) td{background:var(--cream);}
+  table.ref td:first-child{font-weight:600;color:var(--dark-green);}
+
+  ul.confirm-list{padding-left:20px;font-size:15px;}
+  ul.confirm-list li{margin-bottom:10px;}
+  ul.confirm-list li::marker{color:var(--mid-green);}
+
+  .retention-flow{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin:16px 0;
+  }
+  @media(max-width:720px){.retention-flow{grid-template-columns:1fr;}}
+  .rf-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:18px 20px;
+  }
+  .rf-card h4{margin:0 0 10px;font-size:14.5px;color:var(--dark-green);}
+  .rf-steps{display:flex;flex-direction:column;gap:0;font-size:14px;}
+  .rf-step{
+    padding:8px 0 8px 22px;
+    position:relative;
+    border-left:2px solid var(--mid-green);
+    margin-left:6px;
+  }
+  .rf-step:last-child{border-left:2px solid transparent;}
+  .rf-step::before{
+    content:'';
+    position:absolute;
+    left:-5px;
+    top:12px;
+    width:8px;height:8px;
+    border-radius:50%;
+    background:var(--mid-green);
+  }
+  .exceptions{
+    background:var(--pale-amber);
+    border-radius:6px;
+    padding:14px 18px;
+    font-size:14px;
+    margin-top:16px;
+  }
+  .exceptions strong{color:var(--amber);}
+
+  footer{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:13px;
+    padding:40px 0 0;
+    border-top:1px solid var(--line);
+    margin-top:20px;
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="eyebrow">ATLASBRANDS — CUSTOMER SUCCESS</div>
+  <h1 class="title">VIP Retention & Refund Process</h1>
+  <p class="subtitle">Dispute-risk based approach, replacing the charge-count-based process.</p>
+</header>
+
+<div class="wrap">
+<div class="layout">
+
+<nav class="toc">
+  <a href="#concept">1. Core Concept</a>
+  <a href="#retention">2. Retention Process</a>
+  <a href="#categories">3. Categories at a Glance</a>
+  <a href="#refund">4. Refund Process</a>
+  <a href="#reference">5. Quick Reference</a>
+  <a href="#decisions">6. Confirmed Decisions</a>
+</nav>
+
+<main>
+
+  <section id="concept">
+    <h2 class="sec-title"><span class="sec-num">1</span>Core Concept — Zones</h2>
+    <p class="goal"><strong>Goal:</strong> Move from a charge-count-based approach to a dispute-risk-based approach. Instead of asking "how many charges happened," we ask "how old is this specific charge, and can the bank still reverse it for us?" This protects revenue on charges that are genuinely safe from dispute, while avoiding unnecessary chargebacks — and their fees and damage to our dispute ratio — on charges that are still at risk.</p>
+    <p style="color:var(--ink-soft);font-size:14.5px;">All charges are classified individually by date, not by position in the charge sequence.</p>
+
+    <table class="zone">
+      <tr><th>Zone</th><th>Definition</th><th>Why it matters</th></tr>
+      <tr>
+        <td><span class="tag critical">Critical</span></td>
+        <td>Charge is within <strong>120 days</strong></td>
+        <td>Still disputable by the bank — refunding proactively avoids a chargeback + fee</td>
+      </tr>
+      <tr>
+        <td><span class="tag safe">Safe</span></td>
+        <td>Charge is <strong>120+ days</strong> old</td>
+        <td>No longer disputable — we can hold a firmer line</td>
+      </tr>
+    </table>
+
+    <div class="example-box">
+      <span class="ex-label">Example</span>
+      Customer reaches out in September about 7 charges.
+      <div class="zone-split">
+        <span class="s">March–May → Safe</span>
+        <span class="c">June–September → Critical</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="retention">
+    <h2 class="sec-title"><span class="sec-num">2</span>Retention Process</h2>
+    <p style="color:var(--ink-soft);font-size:14.5px;margin-top:0;">Keeping the customer subscribed. Applies when the request is about the subscription itself, before or instead of jumping to cancellation or refund logic.</p>
+
+    <div class="retention-flow">
+      <div class="rf-card">
+        <h4>Inquiry about a charge (no cancellation/refund requested)</h4>
+        <div class="rf-steps">
+          <div class="rf-step">Educate on the charge</div>
+          <div class="rf-step">Offer 65% discount first</div>
+          <div class="rf-step">Convince by giving value — what they get from staying</div>
+        </div>
+      </div>
+      <div class="rf-card">
+        <h4>Cancellation, or cancellation + refund requested</h4>
+        <div class="rf-steps">
+          <div class="rf-step">Educate on the charge</div>
+          <div class="rf-step">Acknowledge the cancellation request</div>
+          <div class="rf-step">Then offer the discount</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exceptions">
+      <strong>Exceptions:</strong>
+      <ul style="margin:8px 0 0;padding-left:20px;">
+        <li>CA customers → immediate cancellation, no retention pitch</li>
+        <li>Refund mentioned + 1 charge → proceed with refund, no retention attempt</li>
+        <li>Multiple charges involved → retention step is skipped, goes straight into the zone-based refund process</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="categories">
+    <h2 class="sec-title"><span class="sec-num">3</span>Categories at a Glance</h2>
+    <p style="color:var(--ink-soft);font-size:14.5px;margin-top:0;">Before applying zone logic, check whether the case falls into one of these categories — each changes how the zone rules apply.</p>
+
+    <div class="glossary">
+      <div class="gloss-card high-risk">
+        <h4>High-Risk</h4>
+        <p>Customer mentions negative reviews (social media/Trustpilot/review platforms), BBB, legal action, or bank dispute.</p>
+      </div>
+      <div class="gloss-card escalation">
+        <h4>Escalation</h4>
+        <p>Customer signals possible negative review or ongoing pushback, but hasn't hit a High-Risk trigger yet.</p>
+      </div>
+      <div class="gloss-card ca-customer">
+        <h4>CA Customer</h4>
+        <p>California customer or order — offered a more lenient posture.</p>
+      </div>
+      <div class="gloss-card gift-giver">
+        <h4>Gift Giver / One-Time Purchaser</h4>
+        <p>Charge was for a gift/one-time purchase, not a self-initiated subscription. Commonly seen in Mamafique — a family member charged after buying a one-time gift.</p>
+      </div>
+      <div class="gloss-card rna">
+        <h4>RNA (Retention Not Appropriate)</h4>
+        <p>Cases where trying to save the subscription doesn't make sense — e.g. pregnant customers, returned/canceled orders, already-escalated cases.</p>
+      </div>
+      <div class="gloss-card">
+        <h4>Standard</h4>
+        <p>None of the above apply — the default case. Refund handling runs purely on zone + charge count.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="refund">
+    <h2 class="sec-title"><span class="sec-num">4</span>Refund Process — By Category & Zone</h2>
+    <p style="color:var(--ink-soft);font-size:14.5px;margin-top:0;">Applies once the conversation is in refund territory. Click each category to expand.</p>
+
+    <!-- Standard -->
+    <details class="accordion" open>
+      <summary>
+        <span class="label-wrap"><span class="badge" style="background:var(--mid-green);">Default</span> 4.1 Standard</span>
+        <span class="chev">▶</span>
+      </summary>
+      <div class="acc-body">
+        <p class="desc">Always present: education on the charge(s), a clear reason for any denial (used the product, past eligibility window, etc.), and only refund what the customer actually mentioned.</p>
+
+        <div class="flow-grid">
+          <div class="flow-card critical-card">
+            <h4>Critical Zone (0–120 days)</h4>
+
+            <div class="path-label">1 charge (usually newly charged)</div>
+            <ol class="step-list">
+              <li>Don't deny outright — offer store credit or 3-items-equivalent first</li>
+              <li>Customer insists → full refund</li>
+            </ol>
+
+            <div class="path-label">2–4 charges</div>
+            <ol class="step-list">
+              <li>Refund the latest charge(s) immediately</li>
+              <li>Deny the initial charge, but offer 50% or store credit on it</li>
+              <li>Customer insists on the initial charge → refund</li>
+            </ol>
+
+            <div class="why-box"><strong>Why not deny outright?</strong> A soft opening is a temperature check — it gives us a chance to offer an alternative before defaulting straight to a refund, and often the customer accepts it.<br><br><strong>Why store credit instead of cash?</strong> Meaningfully cheaper for us to fulfill while still resolving the complaint.</div>
+          </div>
+          <div class="flow-card safe-card">
+            <h4>Safe / Mixed Zone (120+ days)</h4>
+
+            <div class="path-label">First move</div>
+            <ol class="step-list">
+              <li>Refund the Critical charges</li>
+              <li>Deny the Safe ones (e.g. 7 charges, 4 Critical → refund 4, deny 3)</li>
+            </ol>
+
+            <div class="path-label">If customer insists on the denied charges</div>
+            <ol class="step-list">
+              <li>Offer 50% refund or store credit</li>
+              <li>Still pushing → offer 65%</li>
+              <li>Asking for more than 65% → requires approval, not offered outright</li>
+              <li>Shifts to High-Risk → full refund</li>
+            </ol>
+
+            <div class="why-box"><strong>Why approval above 65%?</strong> Past that point it's worth a second set of eyes to see if there's a way to resolve for less than a full refund, rather than an agent granting a near-full refund unilaterally on a charge that's already safe from dispute.</div>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- Escalation -->
+    <details class="accordion">
+      <summary>
+        <span class="label-wrap"><span class="badge" style="background:var(--amber);">Standalone</span> 4.2 Escalation</span>
+        <span class="chev">▶</span>
+      </summary>
+      <div class="acc-body">
+        <p class="desc">Customer signals possible negative review or ongoing pushback, but hasn't hit a High-Risk trigger yet. This is a judgment call — assess likelihood they'll follow through, and see what can be offered short of a full refund.</p>
+        <div class="flow-grid">
+          <div class="flow-card critical-card">
+            <h4>Critical Zone</h4>
+            <ol class="step-list">
+              <li>Proceed with refund — still disputable, no reason to hold the line</li>
+            </ol>
+          </div>
+          <div class="flow-card safe-card">
+            <h4>Safe Zone</h4>
+            <ol class="step-list">
+              <li>Offer 50% refund or store credit</li>
+              <li>Still pushing → offer 65%</li>
+              <li>Asking for more than 65% → requires approval, not offered outright</li>
+              <li>Becomes High-Risk → full refund</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- High-Risk -->
+    <details class="accordion">
+      <summary>
+        <span class="label-wrap"><span class="badge" style="background:var(--red);">Overrides zone</span> 4.3 High-Risk</span>
+        <span class="chev">▶</span>
+      </summary>
+      <div class="acc-body">
+        <p class="desc">Triggers: mentions of negative reviews (social media/Trustpilot/review platforms), BBB, legal action, or bank dispute.</p>
+        <div class="flow-grid">
+          <div class="flow-card" style="background:var(--pale-red);">
+            <h4>Charges mentioned</h4>
+            <p style="font-size:14.5px;margin:0;">Explicitly listed, or implied by a date/timeframe — e.g. <em>"charged since November"</em> or <em>"ordered in June and charged since"</em> — refund all of them, regardless of zone.</p>
+          </div>
+          <div class="flow-card" style="background:var(--cream);border:1px solid var(--line);">
+            <h4>Charges not mentioned</h4>
+            <p style="font-size:14.5px;margin:0;">Only the Critical ones are refunded.</p>
+          </div>
+        </div>
+        <div class="why-box"><strong>Ground rule:</strong> High-Risk overrides zone for any mentioned charge — always refund, no pushback. At this point the priority shifts from dispute-risk (chargeback cost) to <strong>protecting our online reputation</strong> — a Trustpilot or BBB review does lasting damage that outweighs the cost of the refund, so it's treated as a full refund regardless of what the dispute window says.</div>
+      </div>
+    </details>
+
+    <!-- CA/Gift/RNA -->
+    <details class="accordion">
+      <summary>
+        <span class="label-wrap"><span class="badge" style="background:var(--teal);">Lenient</span> 4.4 CA / Gift Giver / RNA</span>
+        <span class="chev">▶</span>
+      </summary>
+      <div class="acc-body">
+        <p class="desc">CA Customer, Gift Giver / One-Time Purchaser, and RNA (Retention Not Appropriate) all follow the same lenient posture.</p>
+        <div class="flow-grid">
+          <div class="flow-card critical-card">
+            <h4>Critical Zone</h4>
+            <ol class="step-list">
+              <li>Refund all, no pushback</li>
+            </ol>
+          </div>
+          <div class="flow-card safe-card">
+            <h4>Safe Zone</h4>
+            <ol class="step-list">
+              <li>Deny first, but offer 50% or store credit</li>
+              <li>Customer insists → refund</li>
+            </ol>
+          </div>
+        </div>
+        <p style="font-size:14.5px;color:var(--ink-soft);margin:14px 0 0;"><strong>Mixed:</strong> two actions in the same ticket — refund Critical, offer 50%/credit on Safe. <strong>Escalating or High-Risk within this group</strong> → proceed with full refund.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="reference">
+    <h2 class="sec-title"><span class="sec-num">5</span>Quick Reference</h2>
+    <table class="ref">
+      <tr><th>Category</th><th>Critical Zone</th><th>Safe Zone</th></tr>
+      <tr><td>Standard</td><td>Ladder by charge count (1 vs. 2–4)</td><td>Refund Critical, deny Safe → escalation ladder if pushed</td></tr>
+      <tr><td>Escalation</td><td>Proceed (disputable)</td><td>50% → 65% → approval → full if High-Risk</td></tr>
+      <tr><td>High-Risk</td><td>Refund all mentioned + Critical</td><td>Refund all mentioned + Critical</td></tr>
+      <tr><td>CA / Gift Giver / RNA</td><td>Refund all</td><td>Deny first, offer 50%/credit → refund if insisting</td></tr>
+    </table>
+  </section>
+
+  <section id="decisions">
+    <h2 class="sec-title"><span class="sec-num">6</span>Confirmed Decisions</h2>
+    <ul class="confirm-list">
+      <li><strong>Standard, 1-charge Critical:</strong> if customer insists past the store-credit offer, proceed straight to full refund — no 50% middle step.</li>
+      <li><strong>Approval-above-65% step applies to Safe zone only.</strong> In Critical zone, an escalating customer is refunded directly — no approval gate, since the charge is disputable either way.</li>
+      <li><strong>Buffer period confirmed at 120 days</strong> (but can adjust to 90 days if needed).</li>
+    </ul>
+  </section>
+
+</main>
+</div>
+</div>
+
+<footer>
+  AtlasBrands — Customer Success Team · Confidential
+</footer>
+
+</body>
+</html>
